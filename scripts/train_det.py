@@ -1,0 +1,57 @@
+"""Train the YOLOv8 circle detection model."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from _common import REPO_ROOT, ensure_src_on_path, load_paths_config
+
+ensure_src_on_path()
+
+from circle_seg.models.train import train  # noqa: E402
+from circle_seg.utils.config import load_yaml, render_dataset_yaml  # noqa: E402
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--paths-config", default=None)
+    p.add_argument("--data-root", default=None, help="Override det_dataset_root.")
+    p.add_argument("--weights", default=None, help="Override starting weights (.pt).")
+    p.add_argument("--epochs", type=int, default=None)
+    p.add_argument("--batch", type=int, default=None)
+    p.add_argument("--imgsz", type=int, default=None)
+    p.add_argument("--workers", type=int, default=None)
+    p.add_argument("--name", default="circle_det")
+    return p.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    paths = load_paths_config(args.paths_config)
+    train_cfg = load_yaml(REPO_ROOT / "configs" / "train.yaml").get("detect", {})
+
+    data_root = Path(args.data_root or paths["det_dataset_root"])
+    runs_root = Path(paths.get("runs_root", REPO_ROOT / "runs"))
+
+    dataset_yaml = render_dataset_yaml(
+        template_path=REPO_ROOT / "configs" / "dataset_det.yaml",
+        data_root=str(data_root),
+        out_path=runs_root / "_resolved" / "dataset_det.yaml",
+    )
+
+    train(
+        task="detect",
+        data_yaml=dataset_yaml,
+        weights=args.weights or train_cfg.get("weights", "yolov8s.pt"),
+        epochs=args.epochs or train_cfg.get("epochs", 100),
+        batch=args.batch or train_cfg.get("batch", 16),
+        imgsz=args.imgsz or train_cfg.get("imgsz", 640),
+        workers=args.workers or train_cfg.get("workers", 4),
+        project=runs_root / "detect",
+        name=args.name,
+    )
+
+
+if __name__ == "__main__":
+    main()

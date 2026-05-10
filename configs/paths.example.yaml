@@ -1,0 +1,26 @@
+# Local path configuration. Copy to `paths.yaml` (gitignored) and edit per-machine.
+# Every script accepts CLI flags that override these defaults.
+
+# Where the raw images + label files live (input to dataset builder).
+raw_data_root: D:/circle_data/source
+
+# Where built YOLO datasets are written (output of dataset builder, input to training).
+det_dataset_root: E:/CIRCLE_DATASET/CIRCLE_DET_DATASET
+seg_dataset_root: E:/CIRCLE_DATASET/CIRCLE_SEG_DATASET
+
+# Trained-weight outputs and exported ONNX models.
+runs_root: runs
+weights_root: weights
+
+# Sources to feed into `build_dataset.py`. Each entry produces det+seg samples.
+# `radius_default` is optional; supply when the label file omits per-row radius.
+sources:
+  - image_dir: D:/circle_data/source/01/source
+    label_path: D:/circle_data/source/01/center.txt
+    radius_default: 287
+  - image_dir: D:/circle_data/source/02/source
+    label_path: D:/circle_data/source/02/center.txt
+    radius_default: 287
+  - image_dir: D:/circle_data/source/03/source
+    label_path: D:/circle_data/source/03/center.txt
+    radius_default: 110

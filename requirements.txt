@@ -1,0 +1,15 @@
+# Pinned to the project metadata in pyproject.toml.
+# For development: `pip install -e ".[dev]"`
+# For experiments/ legacy methods: `pip install -e ".[experiments]"`
+ultralytics>=8.2
+torch>=2.0
+torchvision
+onnx
+onnxruntime
+opencv-python
+numpy
+pandas
+pillow
+pyyaml
+matplotlib
+circle-fit

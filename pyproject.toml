@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circle-seg"
+version = "0.1.0"
+description = "YOLOv8-based circle detection, segmentation, and ONNX export pipeline"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Yu Su" }]
+dependencies = [
+    "ultralytics>=8.2",
+    "torch>=2.0",
+    "torchvision",
+    "onnx",
+    "onnxruntime",
+    "opencv-python",
+    "numpy",
+    "pandas",
+    "pillow",
+    "pyyaml",
+    "matplotlib",
+    "circle-fit",
+]
+
+[project.optional-dependencies]
+experiments = [
+    "segmentation_models_pytorch",
+]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

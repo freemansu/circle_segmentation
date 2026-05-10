@@ -1,0 +1,9 @@
+# Ultralytics dataset YAML for circle detection.
+# `path` is a placeholder; scripts/train_det.py rewrites it from configs/paths.yaml
+# (or --data-root) into a runtime YAML before invoking ultralytics.
+path: PLACEHOLDER_DET_ROOT
+train: images/train
+val: images/val
+
+names:
+  0: circle
