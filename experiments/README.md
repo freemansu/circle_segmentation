@@ -19,6 +19,6 @@ running, or treat them as historical references.
 
 Install the extra dependency from the project root:
 
-```
-pip install -e ".[experiments]"
+```powershell
+uv sync --extra experiments
 ```

@@ -29,10 +29,18 @@ dependencies = [
 experiments = [
     "segmentation_models_pytorch",
 ]
+
+[dependency-groups]
 dev = [
     "pytest",
     "ruff",
 ]
+
+[tool.uv]
+# Enable PyTorch CUDA wheels by uncommenting the matching index. uv will
+# resolve `torch` / `torchvision` against the first index that has a wheel
+# matching the current platform + Python.
+# index-url = "https://download.pytorch.org/whl/cu121"
 
 [tool.setuptools.packages.find]
 where = ["src"]
