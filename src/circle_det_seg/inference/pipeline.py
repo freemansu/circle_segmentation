@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
-from circle_seg.postproc.circle_fit import fit_circle_taubin
+from circle_det_seg.postproc.circle_fit import fit_circle_taubin
 
 
 ImageInput = Union[str, os.PathLike, np.ndarray]

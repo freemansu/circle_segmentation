@@ -9,8 +9,8 @@ from _common import REPO_ROOT, ensure_src_on_path, load_paths_config
 
 ensure_src_on_path()
 
-from circle_seg.models.train import train  # noqa: E402
-from circle_seg.utils.config import load_yaml, render_dataset_yaml  # noqa: E402
+from circle_det_seg.models.train import train  # noqa: E402
+from circle_det_seg.utils.config import load_yaml, render_dataset_yaml  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:

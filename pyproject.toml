@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "circle-seg"
+name = "circle-det-seg"
 version = "0.1.0"
 description = "基于 YOLOv8 的圆检测、圆分割与 ONNX 导出流水线"
 readme = "README.md"

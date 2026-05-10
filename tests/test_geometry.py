@@ -1,6 +1,6 @@
 import numpy as np
 
-from circle_seg.utils.geometry import generate_circle_polygon, make_padded_bbox
+from circle_det_seg.utils.geometry import generate_circle_polygon, make_padded_bbox
 
 
 def test_polygon_lies_on_circle():

@@ -1,4 +1,4 @@
-# circle-seg
+# circle-det-seg
 
 基于 YOLOv8 的圆检测 / 分割流水线，支持亚像素圆拟合与 ONNX 导出。
 
@@ -9,7 +9,7 @@
 
 ```
 .
-├── src/circle_seg/        # 库代码
+├── src/circle_det_seg/        # 库代码
 │   ├── data/              # 数据集构建（原始标注 -> YOLO 格式）
 │   ├── models/            # 训练 + ONNX 导出封装
 │   ├── inference/         # CirclePipeline（det + seg + 拟合）
@@ -63,7 +63,7 @@ uv run python scripts/train_seg.py --epochs 100 --batch 16
 
 # 4. 导出 ONNX
 uv run python scripts/export_onnx.py runs/detect/circle_det/weights/best.pt
-uv run python scripts/export_onnx.py runs/segment/circle_seg/weights/best.pt
+uv run python scripts/export_onnx.py runs/segment/circle_det_seg/weights/best.pt
 
 # 5. 端到端推理 + 亚像素圆拟合
 uv run python scripts/predict.py `
@@ -91,7 +91,7 @@ uv run ruff check src tests  # 跑 lint
 ## 库的程序化用法
 
 ```python
-from circle_seg.inference import CirclePipeline
+from circle_det_seg.inference import CirclePipeline
 
 pipe = CirclePipeline("weights/det.onnx", "weights/seg.onnx")
 for c in pipe.predict("image.png"):

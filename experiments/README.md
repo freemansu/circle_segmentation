@@ -1,7 +1,7 @@
 # 实验目录（experiments/）
 
 本目录保留了圆分割任务的另外两种实现，仅作为对照参考保留，**不**接入
-`src/circle_seg/` 下的主 YOLOv8 流水线，也不会被主包导入。
+`src/circle_det_seg/` 下的主 YOLOv8 流水线，也不会被主包导入。
 
 ## 子目录
 

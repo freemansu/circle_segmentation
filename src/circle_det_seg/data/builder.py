@@ -11,8 +11,8 @@ from typing import List, Optional
 
 from PIL import Image
 
-from circle_seg.data.label_io import CircleLabel, load_circle_labels
-from circle_seg.utils.geometry import generate_circle_polygon
+from circle_det_seg.data.label_io import CircleLabel, load_circle_labels
+from circle_det_seg.utils.geometry import generate_circle_polygon
 
 
 DEFAULT_PADDING = 20

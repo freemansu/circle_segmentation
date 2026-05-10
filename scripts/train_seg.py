@@ -9,8 +9,8 @@ from _common import REPO_ROOT, ensure_src_on_path, load_paths_config
 
 ensure_src_on_path()
 
-from circle_seg.models.train import train  # noqa: E402
-from circle_seg.utils.config import load_yaml, render_dataset_yaml  # noqa: E402
+from circle_det_seg.models.train import train  # noqa: E402
+from circle_det_seg.utils.config import load_yaml, render_dataset_yaml  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -22,7 +22,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--batch", type=int, default=None, help="batch size")
     p.add_argument("--imgsz", type=int, default=None, help="训练图像尺寸")
     p.add_argument("--workers", type=int, default=None, help="数据加载 worker 数")
-    p.add_argument("--name", default="circle_seg", help="本次 run 名称（落到 runs/segment/<name>）")
+    p.add_argument("--name", default="circle_det_seg", help="本次 run 名称（落到 runs/segment/<name>）")
     return p.parse_args()
 
 

@@ -10,7 +10,7 @@ from _common import ensure_src_on_path
 
 ensure_src_on_path()
 
-from circle_seg.inference.pipeline import CirclePipeline  # noqa: E402
+from circle_det_seg.inference.pipeline import CirclePipeline  # noqa: E402
 
 
 IMG_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
