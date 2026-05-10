@@ -5,12 +5,9 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from _common import REPO_ROOT, ensure_src_on_path
-
-ensure_src_on_path()
-
-from circle_det_seg.models.export import export_onnx  # noqa: E402
-from circle_det_seg.utils.config import load_yaml  # noqa: E402
+from circle_det_seg.cli._common import configs_dir
+from circle_det_seg.models.export import export_onnx
+from circle_det_seg.utils.config import load_yaml
 
 
 def parse_args() -> argparse.Namespace:
@@ -26,7 +23,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    cfg = load_yaml(REPO_ROOT / "configs" / "train.yaml").get("export", {})
+    cfg = load_yaml(configs_dir() / "train.yaml").get("export", {})
 
     out = export_onnx(
         weights=args.weights,

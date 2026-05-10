@@ -5,11 +5,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from _common import ensure_src_on_path, load_paths_config
-
-ensure_src_on_path()
-
-from circle_det_seg.data.builder import SourceSpec, build_yolo_datasets  # noqa: E402
+from circle_det_seg.cli._common import load_paths_config
+from circle_det_seg.data.builder import SourceSpec, build_yolo_datasets
 
 
 def parse_args() -> argparse.Namespace:

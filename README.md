@@ -9,14 +9,14 @@
 
 ```
 .
-├── src/circle_det_seg/        # 库代码
+├── src/circle_det_seg/    # 库代码 + CLI
+│   ├── cli/               # 命令行入口（pyproject 注册为 circle-* 命令）
 │   ├── data/              # 数据集构建（原始标注 -> YOLO 格式）
 │   ├── models/            # 训练 + ONNX 导出封装
 │   ├── inference/         # CirclePipeline（det + seg + 拟合）
 │   ├── postproc/          # 圆拟合（Taubin SVD）
 │   └── utils/             # 配置加载、几何工具
 ├── configs/               # YAML 模板（路径、数据集、训练）
-├── scripts/               # 命令行入口
 ├── experiments/           # 旧实现：Mask R-CNN / SMP（仅作对照）
 ├── tests/
 ├── weights/               # 本地权重（已 gitignore）
@@ -49,33 +49,36 @@ copy configs\paths.example.yaml configs\paths.yaml
 
 ## 工作流
 
-`uv run` 会在受管理的 .venv 中执行命令，无需手动激活：
+`uv sync` 之后，5 个 CLI 已经注册成可执行命令。`uv run` 会在受管理的 .venv 中
+执行它们，无需手动激活：
 
 ```powershell
 # 1. 由原始圆标注构建 YOLO 检测 + 分割数据集
-uv run python scripts/build_dataset.py
+uv run circle-build-dataset
 
 # 2. 训练检测模型
-uv run python scripts/train_det.py --epochs 100 --batch 16
+uv run circle-train-det --epochs 100 --batch 16
 
 # 3. 训练分割模型
-uv run python scripts/train_seg.py --epochs 100 --batch 16
+uv run circle-train-seg --epochs 100 --batch 16
 
 # 4. 导出 ONNX
-uv run python scripts/export_onnx.py runs/detect/circle_det/weights/best.pt
-uv run python scripts/export_onnx.py runs/segment/circle_det_seg/weights/best.pt
+uv run circle-export-onnx runs/detect/circle_det/weights/best.pt
+uv run circle-export-onnx runs/segment/circle_seg/weights/best.pt
 
 # 5. 端到端推理 + 亚像素圆拟合
-uv run python scripts/predict.py `
+uv run circle-predict `
     --det-weights weights/det0623.onnx `
     --seg-weights weights/seg0623.onnx `
     --source path/to/images `
     --out-dir out
 ```
 
-每个脚本都支持 `--help`。配置优先级：CLI 参数 > `configs/paths.yaml`
-或 `configs/train.yaml` > `configs/paths.example.yaml`（兜底）。`src/` 内不
-出现任何硬编码路径。
+也可以用 `python -m circle_det_seg.cli.train_det ...` 显式调用模块。
+
+每个命令都支持 `--help`。配置优先级：CLI 参数 > `configs/paths.yaml` 或
+`configs/train.yaml` > `configs/paths.example.yaml`（兜底）。CLI 默认假设你在
+仓库根目录下运行（用 `Path.cwd() / "configs"` 找配置文件）。
 
 ## 常用 uv 命令
 

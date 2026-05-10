@@ -25,6 +25,13 @@ dependencies = [
     "circle-fit",
 ]
 
+[project.scripts]
+circle-build-dataset = "circle_det_seg.cli.build_dataset:main"
+circle-train-det     = "circle_det_seg.cli.train_det:main"
+circle-train-seg     = "circle_det_seg.cli.train_seg:main"
+circle-export-onnx   = "circle_det_seg.cli.export_onnx:main"
+circle-predict       = "circle_det_seg.cli.predict:main"
+
 [project.optional-dependencies]
 experiments = [
     "segmentation_models_pytorch",
