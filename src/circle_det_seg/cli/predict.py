@@ -1,4 +1,4 @@
-"""对单张图片或整目录跑 det + seg + 圆拟合的完整流水线。"""
+"""对单张图片或整目录跑 det + seg 推理，输出带 bbox/mask 的标注图。"""
 
 from __future__ import annotations
 
@@ -41,12 +41,14 @@ def main() -> None:
         images = [src]
 
     for img_path in images:
-        circles = pipeline.predict(str(img_path))
+        detections = pipeline.predict(str(img_path))
         out_path = out_dir / img_path.name
         pipeline.annotate(str(img_path), out_path)
-        print(f"{img_path.name}: 检测到 {len(circles)} 个圆 -> {out_path}")
-        for c in circles:
-            print(f"  x={c.x:.2f}  y={c.y:.2f}  r={c.r:.2f}  sigma={c.sigma:.4f}")
+        print(f"{img_path.name}: 检测到 {len(detections)} 个圆 -> {out_path}")
+        for d in detections:
+            x1, y1, x2, y2 = d.bbox
+            has_mask = "yes" if d.mask is not None else "no"
+            print(f"  bbox=({x1},{y1},{x2},{y2})  score={d.score:.3f}  mask={has_mask}")
 
 
 if __name__ == "__main__":

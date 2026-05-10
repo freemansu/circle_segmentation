@@ -1,9 +1,9 @@
 # circle-det-seg
 
-基于 YOLOv8 的圆检测 / 分割流水线，支持亚像素圆拟合与 ONNX 导出。
+基于 YOLOv8 训练圆检测、圆分割两个模型，并支持导出为 ONNX。
 
-整体为两阶段：检测模型先框出每个圆所在的 ROI，分割模型在 ROI 内输出二值圆掩膜，
-最后用 Taubin SVD 在掩膜边缘上拟合出亚像素级的 `(x, y, r)`。
+整体为两阶段：检测模型先框出每个圆所在的 ROI，分割模型在 ROI 内输出二值圆掩膜。
+拿到 mask 之后如何进一步处理（拟合圆、提取轮廓、面积、圆度等）由调用方自行决定。
 
 ## 目录结构
 
@@ -13,8 +13,7 @@
 │   ├── cli/               # 命令行入口（pyproject 注册为 circle-* 命令）
 │   ├── data/              # 数据集构建（原始标注 -> YOLO 格式）
 │   ├── models/            # 训练 + ONNX 导出封装
-│   ├── inference/         # CirclePipeline（det + seg + 拟合）
-│   ├── postproc/          # 圆拟合（Taubin SVD）
+│   ├── inference/         # CirclePipeline（det + seg，返回 bbox + mask）
 │   └── utils/             # 配置加载、几何工具
 ├── configs/               # YAML 模板（路径、数据集、训练）
 ├── experiments/           # 旧实现：Mask R-CNN / SMP（仅作对照）
@@ -66,7 +65,7 @@ uv run circle-train-seg --epochs 100 --batch 16
 uv run circle-export-onnx runs/detect/circle_det/weights/best.pt
 uv run circle-export-onnx runs/segment/circle_seg/weights/best.pt
 
-# 5. 端到端推理 + 亚像素圆拟合
+# 5. 推理：在图上跑 det + seg，输出每个圆的 bbox / score / mask
 uv run circle-predict `
     --det-weights weights/det0623.onnx `
     --seg-weights weights/seg0623.onnx `
@@ -97,9 +96,12 @@ uv run ruff check src tests  # 跑 lint
 from circle_det_seg.inference import CirclePipeline
 
 pipe = CirclePipeline("weights/det.onnx", "weights/seg.onnx")
-for c in pipe.predict("image.png"):
-    print(c.x, c.y, c.r, c.sigma)
+for d in pipe.predict("image.png"):
+    print(d.bbox, d.score, None if d.mask is None else d.mask.shape)
 ```
+
+`Detection.mask` 是与 `bbox` 区域同尺寸的 ``uint8`` 二值掩膜（0/255）。需要圆心
+半径时，自行 cv2.findContours / cv2.minEnclosingCircle 或做更精细的拟合。
 
 ## 测试
 

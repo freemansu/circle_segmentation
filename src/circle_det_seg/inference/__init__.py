@@ -1,3 +1,3 @@
-from circle_det_seg.inference.pipeline import CirclePipeline, DetectedCircle
+from circle_det_seg.inference.pipeline import CirclePipeline, Detection
 
-__all__ = ["CirclePipeline", "DetectedCircle"]
+__all__ = ["CirclePipeline", "Detection"]

@@ -22,7 +22,6 @@ dependencies = [
     "pillow",
     "pyyaml",
     "matplotlib",
-    "circle-fit",
 ]
 
 [project.scripts]
