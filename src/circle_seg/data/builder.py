@@ -1,4 +1,4 @@
-"""Build YOLO-format detection and segmentation datasets from raw circle annotations."""
+"""从原始圆标注构建 YOLO 格式的检测 + 分割数据集。"""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ DEFAULT_NUM_POLY_SIDES = 108
 
 @dataclass
 class SourceSpec:
-    """One raw input directory plus its label file."""
+    """一个原始数据来源：图片目录 + 对应的标签文件。"""
 
     image_dir: str
     label_path: str
@@ -61,14 +61,14 @@ def build_yolo_datasets(
     num_poly_sides: int = DEFAULT_NUM_POLY_SIDES,
     seed: Optional[int] = None,
 ) -> None:
-    """Build the detection (full-image bbox) and segmentation (cropped polygon) datasets.
+    """同时构建检测（整图 bbox）与分割（ROI 裁剪 + 多边形）两份数据集。
 
-    For each input circle:
+    每一个原始圆样本会产出：
 
-    - Detection: full image is copied and a normalized bbox label is written
-      with side ``2 * (r + padding)``.
-    - Segmentation: a square crop of side ``2 * (r + padding)`` is saved with
-      a normalized polygon label approximating the circle.
+    - 检测：复制整张原图，并写入归一化 bbox 标签，bbox 边长为
+      ``2 * (r + padding)``。
+    - 分割：以圆心为中心、边长 ``2 * (r + padding)`` 裁出正方形 ROI，并写入
+      一个近似圆的归一化多边形标签。
     """
     if seed is not None:
         random.seed(seed)
@@ -110,7 +110,7 @@ def _process_source(
 
         split = "train" if random.random() >= val_ratio else "val"
 
-        # ---- detection split ----
+        # ---- 检测样本 ----
         det_img = det_root / "images" / split / lbl.image_name
         det_lbl = det_root / "labels" / split / _replace_ext(lbl.image_name, ".txt")
         shutil.copy(abs_image, det_img)
@@ -118,7 +118,7 @@ def _process_source(
             f"{source.class_id} {cx_n} {cy_n} {w_n} {h_n}\n", encoding="utf-8"
         )
 
-        # ---- segmentation split (cropped to roi, normalized polygon) ----
+        # ---- 分割样本（ROI 裁剪 + 归一化多边形）----
         seg_img = seg_root / "images" / split / lbl.image_name
         seg_lbl = seg_root / "labels" / split / _replace_ext(lbl.image_name, ".txt")
         crop = _crop_square(image, lbl.x, lbl.y, side)

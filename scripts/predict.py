@@ -1,4 +1,4 @@
-"""Run the det+seg+circle-fit pipeline on a single image or a directory."""
+"""对单张图片或整目录跑 det + seg + 圆拟合的完整流水线。"""
 
 from __future__ import annotations
 
@@ -18,12 +18,12 @@ IMG_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--det-weights", required=True, help=".pt or .onnx detection model.")
-    p.add_argument("--seg-weights", required=True, help=".pt or .onnx segmentation model.")
-    p.add_argument("--source", required=True, help="Image file or directory of images.")
-    p.add_argument("--out-dir", default="out")
-    p.add_argument("--mask-threshold", type=float, default=0.5)
-    p.add_argument("--device", default=None)
+    p.add_argument("--det-weights", required=True, help="检测模型，可为 .pt 或 .onnx")
+    p.add_argument("--seg-weights", required=True, help="分割模型，可为 .pt 或 .onnx")
+    p.add_argument("--source", required=True, help="单张图片路径或图片目录")
+    p.add_argument("--out-dir", default="out", help="标注结果输出目录")
+    p.add_argument("--mask-threshold", type=float, default=0.5, help="分割掩膜二值化阈值")
+    p.add_argument("--device", default=None, help="推理设备，例如 'cpu'、'0'、'cuda:0'")
     return p.parse_args()
 
 
@@ -49,7 +49,7 @@ def main() -> None:
         circles = pipeline.predict(str(img_path))
         out_path = out_dir / img_path.name
         pipeline.annotate(str(img_path), out_path)
-        print(f"{img_path.name}: {len(circles)} circle(s) -> {out_path}")
+        print(f"{img_path.name}: 检测到 {len(circles)} 个圆 -> {out_path}")
         for c in circles:
             print(f"  x={c.x:.2f}  y={c.y:.2f}  r={c.r:.2f}  sigma={c.sigma:.4f}")
 

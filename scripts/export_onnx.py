@@ -1,4 +1,4 @@
-"""Export a trained YOLO checkpoint to ONNX."""
+"""把训练好的 YOLO 检查点导出为 ONNX。"""
 
 from __future__ import annotations
 
@@ -15,12 +15,12 @@ from circle_seg.utils.config import load_yaml  # noqa: E402
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("weights", help="Path to a .pt checkpoint.")
-    p.add_argument("--imgsz", type=int, default=None)
-    p.add_argument("--opset", type=int, default=None)
-    p.add_argument("--dynamic", action="store_true")
-    p.add_argument("--no-simplify", action="store_true")
-    p.add_argument("--half", action="store_true")
+    p.add_argument("weights", help=".pt 检查点路径")
+    p.add_argument("--imgsz", type=int, default=None, help="导出图像尺寸")
+    p.add_argument("--opset", type=int, default=None, help="ONNX opset 版本")
+    p.add_argument("--dynamic", action="store_true", help="启用动态 batch / 输入尺寸")
+    p.add_argument("--no-simplify", action="store_true", help="跳过 onnx-simplifier")
+    p.add_argument("--half", action="store_true", help="导出 FP16 模型")
     return p.parse_args()
 
 
@@ -36,7 +36,7 @@ def main() -> None:
         simplify=not args.no_simplify and cfg.get("simplify", True),
         half=args.half or cfg.get("half", False),
     )
-    print(f"[ok] exported -> {Path(out).resolve()}")
+    print(f"[完成] 已导出 -> {Path(out).resolve()}")
 
 
 if __name__ == "__main__":

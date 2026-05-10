@@ -1,6 +1,6 @@
-# Ultralytics dataset YAML for circle segmentation.
-# `path` is a placeholder; scripts/train_seg.py rewrites it from configs/paths.yaml
-# (or --data-root) into a runtime YAML before invoking ultralytics.
+# 圆分割的 Ultralytics 数据集 YAML。
+# `path` 是占位符；scripts/train_seg.py 会根据 configs/paths.yaml（或 --data-root）
+# 把它替换成真实数据集路径，渲染出运行时 YAML 后再交给 ultralytics。
 path: PLACEHOLDER_SEG_ROOT
 train: images/train
 val: images/val

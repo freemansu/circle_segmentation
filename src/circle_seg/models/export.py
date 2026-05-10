@@ -1,4 +1,4 @@
-"""Export trained YOLO weights to ONNX (and other supported formats)."""
+"""把训练好的 YOLO 权重导出为 ONNX（也兼容 ultralytics 其他导出格式）。"""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def export_onnx(
     half: bool = False,
     extra_args: Optional[Dict[str, Any]] = None,
 ) -> Path:
-    """Export a YOLOv8 ``.pt`` checkpoint to ONNX. Returns the produced file path."""
+    """把 YOLOv8 ``.pt`` 检查点导出为 ONNX，返回生成文件的路径。"""
     model = YOLO(str(weights))
     out = model.export(
         format="onnx",

@@ -1,4 +1,4 @@
-"""Pure-geometry helpers for circle datasets."""
+"""圆数据集相关的纯几何工具函数。"""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ def generate_circle_polygon(
     radius: float,
     num_sides: int = 108,
 ) -> List[Tuple[float, float]]:
-    """Approximate a circle with ``num_sides`` polygon vertices."""
+    """用 ``num_sides`` 个多边形顶点近似一个圆，返回顶点坐标列表。"""
     angles = np.linspace(0, 2 * np.pi, num_sides, endpoint=False)
     return [
         (center_x + radius * float(np.cos(a)), center_y + radius * float(np.sin(a)))
@@ -24,6 +24,6 @@ def generate_circle_polygon(
 def make_padded_bbox(
     cx: float, cy: float, radius: float, padding: float
 ) -> Tuple[float, float, float, float]:
-    """Return an axis-aligned square bbox (x1, y1, x2, y2) padded around a circle."""
+    """返回围绕圆心、外扩 ``padding`` 的正方形 bbox ``(x1, y1, x2, y2)``。"""
     r = radius + padding
     return cx - r, cy - r, cx + r, cy + r

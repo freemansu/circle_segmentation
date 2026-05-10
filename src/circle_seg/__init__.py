@@ -1,3 +1,3 @@
-"""YOLOv8-based circle detection and segmentation toolkit."""
+"""基于 YOLOv8 的圆检测与圆分割工具包。"""
 
 __version__ = "0.1.0"

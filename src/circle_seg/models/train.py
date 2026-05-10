@@ -1,4 +1,4 @@
-"""Thin wrapper around ultralytics YOLO training for det / seg tasks."""
+"""对 ultralytics YOLO 训练的轻量封装，支持检测 / 分割两种任务。"""
 
 from __future__ import annotations
 
@@ -24,13 +24,13 @@ def train(
     name: Optional[str] = None,
     extra_args: Optional[Dict[str, Any]] = None,
 ) -> YOLO:
-    """Train a YOLOv8 detection or segmentation model.
+    """训练一个 YOLOv8 检测或分割模型。
 
-    The default ``weights`` is the detection model. Pass ``yolov8s-seg.pt`` (or
-    a fine-tuned ``.pt`` file) for segmentation.
+    ``weights`` 默认是检测模型；要训练分割请传入 ``yolov8s-seg.pt``（或自己
+    微调过的 ``.pt`` 文件）。
     """
     if task not in ("detect", "segment"):
-        raise ValueError(f"Unknown task: {task!r}")
+        raise ValueError(f"未知任务类型: {task!r}")
 
     model = YOLO(weights)
     run_name = name or f"circle_{task}"
@@ -49,8 +49,8 @@ def train(
 
 
 def best_weights(run_dir: str | os.PathLike) -> Path:
-    """Return ``<run_dir>/weights/best.pt`` if it exists."""
+    """返回 ``<run_dir>/weights/best.pt``；不存在时抛 ``FileNotFoundError``。"""
     p = Path(run_dir) / "weights" / "best.pt"
     if not p.exists():
-        raise FileNotFoundError(f"best.pt not found under {run_dir}")
+        raise FileNotFoundError(f"在 {run_dir} 下找不到 best.pt")
     return p

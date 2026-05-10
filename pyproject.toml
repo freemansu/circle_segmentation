@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "circle-seg"
 version = "0.1.0"
-description = "YOLOv8-based circle detection, segmentation, and ONNX export pipeline"
+description = "基于 YOLOv8 的圆检测、圆分割与 ONNX 导出流水线"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -37,9 +37,8 @@ dev = [
 ]
 
 [tool.uv]
-# Enable PyTorch CUDA wheels by uncommenting the matching index. uv will
-# resolve `torch` / `torchvision` against the first index that has a wheel
-# matching the current platform + Python.
+# 需要 PyTorch CUDA wheel 时，把对应的 index 那行注释打开。
+# uv 会按顺序在各个 index 上找匹配当前平台 + Python 的 torch / torchvision wheel。
 # index-url = "https://download.pytorch.org/whl/cu121"
 
 [tool.setuptools.packages.find]

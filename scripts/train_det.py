@@ -1,4 +1,4 @@
-"""Train the YOLOv8 circle detection model."""
+"""训练 YOLOv8 圆检测模型。"""
 
 from __future__ import annotations
 
@@ -15,14 +15,14 @@ from circle_seg.utils.config import load_yaml, render_dataset_yaml  # noqa: E402
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--paths-config", default=None)
-    p.add_argument("--data-root", default=None, help="Override det_dataset_root.")
-    p.add_argument("--weights", default=None, help="Override starting weights (.pt).")
-    p.add_argument("--epochs", type=int, default=None)
-    p.add_argument("--batch", type=int, default=None)
-    p.add_argument("--imgsz", type=int, default=None)
-    p.add_argument("--workers", type=int, default=None)
-    p.add_argument("--name", default="circle_det")
+    p.add_argument("--paths-config", default=None, help="paths.yaml 路径（默认: configs/paths.yaml）")
+    p.add_argument("--data-root", default=None, help="覆盖 det_dataset_root")
+    p.add_argument("--weights", default=None, help="起始权重 .pt 文件（覆盖配置）")
+    p.add_argument("--epochs", type=int, default=None, help="训练轮数")
+    p.add_argument("--batch", type=int, default=None, help="batch size")
+    p.add_argument("--imgsz", type=int, default=None, help="训练图像尺寸")
+    p.add_argument("--workers", type=int, default=None, help="数据加载 worker 数")
+    p.add_argument("--name", default="circle_det", help="本次 run 名称（落到 runs/detect/<name>）")
     return p.parse_args()
 
 

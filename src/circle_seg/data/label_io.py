@@ -1,4 +1,4 @@
-"""Parsing of raw circle annotations (CSV / center.txt formats)."""
+"""解析原始圆标注文件（CSV / center.txt 两种格式）。"""
 
 from __future__ import annotations
 
@@ -51,11 +51,11 @@ def _from_txt(path: str, default_radius: Optional[float]) -> List[CircleLabel]:
 
 
 def load_circle_labels(label_path: str, default_radius: Optional[float] = None) -> List[CircleLabel]:
-    """Load circle annotations from a CSV or center.txt file.
+    """从 CSV 或 center.txt 文件中加载圆标注。
 
-    CSV must contain columns Path, X, Y, R.
-    TXT lines are comma-separated: image_path,x,y[,r]. When ``default_radius``
-    is supplied, the per-row radius column may be omitted.
+    CSV 必须包含 Path、X、Y、R 四列。
+    TXT 每一行以逗号分隔：``image_path,x,y[,r]``；当传入 ``default_radius``
+    时，每行的半径列可以省略。
     """
     if label_path.endswith(".csv"):
         return _from_csv(label_path)

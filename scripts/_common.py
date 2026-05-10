@@ -1,4 +1,4 @@
-"""Shared helpers for the CLI scripts."""
+"""scripts/ 下各 CLI 共用的辅助函数。"""
 
 from __future__ import annotations
 
@@ -12,15 +12,18 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def ensure_src_on_path() -> None:
-    """Allow `python scripts/foo.py` without installing the package."""
+    """让 ``python scripts/foo.py`` 在没有 ``pip install`` 的情况下也能找到包。"""
     src = REPO_ROOT / "src"
     if src.exists() and str(src) not in sys.path:
         sys.path.insert(0, str(src))
 
 
 def load_paths_config(explicit: str | os.PathLike | None) -> Dict[str, Any]:
-    """Load configs/paths.yaml (or the explicit override). Falls back to the
-    example file with a warning so first-time users still get something."""
+    """加载 configs/paths.yaml（或显式指定的路径）。
+
+    找不到 ``paths.yaml`` 时回退到 ``paths.example.yaml`` 并打印告警，便于第一次
+    使用时也能跑起来。
+    """
     import yaml
 
     if explicit is not None:
@@ -30,8 +33,8 @@ def load_paths_config(explicit: str | os.PathLike | None) -> Dict[str, Any]:
         path = primary if primary.exists() else REPO_ROOT / "configs" / "paths.example.yaml"
         if path.name == "paths.example.yaml":
             print(
-                f"[warn] configs/paths.yaml not found, using {path.name}. "
-                "Copy it to paths.yaml and edit before running on your data.",
+                f"[警告] 未找到 configs/paths.yaml，临时回退到 {path.name}。"
+                "请先复制为 paths.yaml 并按本机情况修改后再正式运行。",
                 file=sys.stderr,
             )
 

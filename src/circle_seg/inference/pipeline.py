@@ -1,4 +1,4 @@
-"""End-to-end circle detection + segmentation + sub-pixel fitting pipeline."""
+"""端到端的圆检测 + 圆分割 + 亚像素拟合流水线。"""
 
 from __future__ import annotations
 
@@ -23,13 +23,12 @@ class DetectedCircle:
     y: float
     r: float
     sigma: float
-    bbox: tuple  # (x1, y1, x2, y2) in source image pixel coords
+    bbox: tuple  # (x1, y1, x2, y2)，对应原图像素坐标系
 
 
 class CirclePipeline:
-    """Two-stage YOLO pipeline: full-image detector finds ROIs, segmentation
-    model produces a circle mask in each ROI, Taubin fit recovers sub-pixel
-    center and radius."""
+    """两阶段 YOLO 流水线：检测模型在整图上定位每个圆的 ROI，分割模型在
+    ROI 内输出圆掩膜，最后用 Taubin SVD 拟合出亚像素的圆心和半径。"""
 
     def __init__(
         self,
@@ -48,7 +47,7 @@ class CirclePipeline:
             return image
         img = cv2.imread(str(image))
         if img is None:
-            raise FileNotFoundError(f"could not read image: {image}")
+            raise FileNotFoundError(f"无法读取图片: {image}")
         return img
 
     def predict(self, image: ImageInput) -> List[DetectedCircle]:
@@ -90,7 +89,7 @@ class CirclePipeline:
         return None
 
     def annotate(self, image: ImageInput, out_path: str | os.PathLike) -> Path:
-        """Run prediction and save an annotated copy with circles drawn."""
+        """跑一遍 ``predict`` 并把检测到的圆画到图上保存到 ``out_path``。"""
         img = self._read(image).copy()
         for c in self.predict(img):
             cv2.circle(img, (int(round(c.x)), int(round(c.y))), int(round(c.r)), (0, 0, 255), 1)

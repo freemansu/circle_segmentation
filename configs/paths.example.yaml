@@ -1,19 +1,19 @@
-# Local path configuration. Copy to `paths.yaml` (gitignored) and edit per-machine.
-# Every script accepts CLI flags that override these defaults.
+# 本地路径配置模板。复制为 `paths.yaml`（已 gitignore）后按本机情况修改。
+# 所有脚本的 CLI 参数都可以覆盖这里的默认值。
 
-# Where the raw images + label files live (input to dataset builder).
+# 原始图片 + 标签文件所在目录（数据集构建脚本的输入）。
 raw_data_root: D:/circle_data/source
 
-# Where built YOLO datasets are written (output of dataset builder, input to training).
+# 构建后的 YOLO 数据集输出位置（同时也是训练脚本的输入）。
 det_dataset_root: E:/CIRCLE_DATASET/CIRCLE_DET_DATASET
 seg_dataset_root: E:/CIRCLE_DATASET/CIRCLE_SEG_DATASET
 
-# Trained-weight outputs and exported ONNX models.
+# 训练产物与导出 ONNX 的根目录。
 runs_root: runs
 weights_root: weights
 
-# Sources to feed into `build_dataset.py`. Each entry produces det+seg samples.
-# `radius_default` is optional; supply when the label file omits per-row radius.
+# 喂给 build_dataset.py 的输入清单，每一项会同时产出 det + seg 样本。
+# 标签文件不带每行半径列时，可以用 `radius_default` 指定固定半径。
 sources:
   - image_dir: D:/circle_data/source/01/source
     label_path: D:/circle_data/source/01/center.txt
